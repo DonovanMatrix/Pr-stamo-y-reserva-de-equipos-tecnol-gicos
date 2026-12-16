@@ -28,7 +28,13 @@ class ReservationRulesTest {
         assertFalse(ReservationRules.isAvailable(inactive, PERIOD, List.of()));
         assertTrue(ReservationRules.isAvailable(ACTIVE, PERIOD, List.of(reservation(ReservationStatus.PENDING, PERIOD, null, null))));
     }
+    @Test void outOfServiceUnitIsNotAvailable() {
+    EquipmentUnit outOfService = new EquipmentUnit(
+            UNIT, "Laptop A", "Laptop", "", true, UnitStatus.OUT_OF_SERVICE
+    );
 
+    assertFalse(ReservationRules.isAvailable(outOfService, PERIOD, List.of()));
+}
     @Test void transitionsFollowTheRequiredStateMachine() {
         assertTrue(ReservationRules.canTransition(ReservationStatus.PENDING, ReservationStatus.APPROVED));
         assertTrue(ReservationRules.canTransition(ReservationStatus.APPROVED, ReservationStatus.DELIVERED));
