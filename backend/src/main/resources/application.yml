@@ -1,0 +1,28 @@
+spring:
+  application:
+    name: prestamo-equipos
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/prestamo_equipos}
+    username: ${DB_USERNAME:prestamos_app}
+    password: ${DB_PASSWORD:demo_local_only}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+  flyway:
+    enabled: true
+  sql:
+    init:
+      mode: never
+server:
+  port: ${PORT:8080}
+  servlet:
+    session:
+      cookie:
+        http-only: true
+        secure: ${SESSION_COOKIE_SECURE:false}
+        same-site: lax
+demo:
+  users:
+    solicitante-password: ${DEMO_SOLICITANTE_PASSWORD:solicitante-demo-cambio-local}
+    laboratorista-password: ${DEMO_LABORATORISTA_PASSWORD:laboratorista-demo-cambio-local}
