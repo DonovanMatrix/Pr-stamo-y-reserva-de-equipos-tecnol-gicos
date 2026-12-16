@@ -18,6 +18,12 @@ class ReservationRulesTest {
         assertFalse(PERIOD.overlaps(new ReservationPeriod(START.plusSeconds(3600), START.plusSeconds(7200))));
         assertThrows(IllegalArgumentException.class, () -> new ReservationPeriod(START, START));
     }
+    @Test
+void periodContainsStartButExcludesEnd() {
+    assertTrue(PERIOD.contains(START));
+    assertTrue(PERIOD.contains(START.plusSeconds(30)));
+    assertFalse(PERIOD.contains(PERIOD.end()));
+}
 
     @Test void availabilityRequiresAnActiveUnitAndNoApprovedOverlap() {
         Reservation approved = reservation(ReservationStatus.APPROVED, PERIOD, null, null);
