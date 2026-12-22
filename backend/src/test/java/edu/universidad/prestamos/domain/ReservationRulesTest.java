@@ -181,4 +181,16 @@ void periodContainsStartButExcludesEnd() {
                 null, null, null, delivered, returned
         );
     }
+    @Test
+void overdueLoanOfAnotherUserDoesNotBlockRequester() {
+    Reservation loan = reservation(
+            ReservationStatus.DELIVERED, PERIOD, START, null
+    );
+
+    UUID anotherUser = UUID.randomUUID();
+
+    assertFalse(ReservationRules.requesterHasOverdueLoan(
+            anotherUser, List.of(loan), PERIOD.end()
+    ));
+}
 }
